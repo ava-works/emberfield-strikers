@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfield Strikers — 5-a-side soccer</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0c1f14; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #wrap { position: relative; width: min(1280px, 100vw); }
+  canvas { display: block; width: 100%; height: auto; background: #2e7d32; }
+  #hint {
+    position: absolute; left: 0; right: 0; bottom: 6px; text-align: center;
+    font: 12px/1.4 system-ui, sans-serif; color: rgba(255,255,255,.75);
+    pointer-events: none; text-shadow: 0 1px 2px rgba(0,0,0,.6);
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hint">Move: WASD / Arrows &nbsp;·&nbsp; Shoot: Space or click &nbsp;·&nbsp; Pass: X &nbsp;·&nbsp; Sprint: Shift &nbsp;·&nbsp; Start: Enter &nbsp;·&nbsp; Pause: P &nbsp;·&nbsp; Mute: M</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
