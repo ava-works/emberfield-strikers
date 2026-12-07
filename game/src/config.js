@@ -38,7 +38,7 @@ export const TEAMS = {
 };
 
 export const PLAYER_RADIUS = 15;
-export const BALL_RADIUS = 9;
+export const BALL_RADIUS = 11;
 
 export const SPEEDS = {
   walk: 205,

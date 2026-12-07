@@ -251,18 +251,38 @@ function render() {
   ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
   drawCrowd(ctx, state.excitement, state.time);
   drawPitch(ctx);
-  drawGoals(ctx);
+  drawGoals(ctx, state.phase === "goal" ? state.scorer : null, state.time);
   const sorted = [...allPlayers].sort((a, b) => a.y - b.y);
+  // The P1 ring and badge show only while a match is live — not on
+  // the title or full-time screens, where they would be stale.
+  const showControl = state.phase === "play" || state.phase === "kickoff"
+    || state.phase === "goal";
   for (const player of sorted) {
-    drawPlayer(ctx, player, player === controlled && state.phase !== "title", state.time);
+    drawPlayer(ctx, player, player === controlled && showControl, state.time);
   }
   drawBall(ctx, ball);
   drawConfetti(ctx, state.confetti);
   drawScoreboard(ctx, state.score, state.clock, state.phase);
+  syncHint(state.phase);
   if (state.phase === "title") drawTitleOverlay(ctx, state.time);
   else if (state.phase === "goal") drawGoalBanner(ctx, TEAMS[state.scorer].name, state.score);
   else if (state.phase === "fulltime") drawFullTimeOverlay(ctx, state.score);
   if (state.paused) drawPausedOverlay(ctx);
+}
+
+// The footer hint under the canvas shows only the controls for the
+// screen in front of the player: no "Start: Enter" at full time,
+// no replay key while a match is running.
+const hintEl = document.getElementById("hint");
+let lastHintPhase = "";
+function syncHint(phase) {
+  if (!hintEl || phase === lastHintPhase) return;
+  lastHintPhase = phase;
+  hintEl.textContent = phase === "title"
+    ? "Start: Enter or click  ·  Move: WASD / Arrows  ·  Shoot: Space or click  ·  Pass: X  ·  Sprint: Shift  ·  Pause: P  ·  Mute: M"
+    : phase === "fulltime"
+      ? "Play again: press R"
+      : "Move: WASD / Arrows  ·  Shoot: Space or click  ·  Pass: X  ·  Sprint: Shift  ·  Pause: P  ·  Mute: M";
 }
 
 // Staged states for the four screenshots, driven by ?shot=.
@@ -310,7 +330,9 @@ function applyShot(name) {
     state.phase = "goal";
     state.scorer = preset.scorer;
     state.goalTimer = 2.2;
-    ball.x = PITCH.right - 8;
+    // Ball fully across the line and inside the net (goal depth 26),
+    // so the still proves the goal rather than showing it short.
+    ball.x = PITCH.right + 14;
     ball.y = 360;
     ball.vx = 0;
     ball.vy = 0;
