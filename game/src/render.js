@@ -220,7 +220,14 @@ export function drawScoreboard(ctx, score, clockSeconds, phase) {
   ctx.fillText(`${score.foxes}  –  ${score.gulls}`, x + w / 2, y + h / 2 + 1);
   ctx.font = "bold 18px system-ui, sans-serif";
   ctx.fillStyle = phase === "play" ? "#fde047" : "#ffffff";
-  ctx.fillText(formatClock(clockSeconds), x + w / 2, y + h + 16);
+  const clockText = formatClock(clockSeconds);
+  const clockW = ctx.measureText(clockText).width + 18;
+  ctx.fillStyle = "rgba(10,20,14,0.88)";
+  ctx.beginPath();
+  ctx.roundRect(x + w / 2 - clockW / 2, y + h + 4, clockW, 26, 8);
+  ctx.fill();
+  ctx.fillStyle = phase === "play" ? "#fde047" : "#ffffff";
+  ctx.fillText(clockText, x + w / 2, y + h + 18);
   ctx.font = "13px system-ui, sans-serif";
   ctx.fillStyle = "rgba(255,255,255,0.85)";
   ctx.textAlign = "left";
